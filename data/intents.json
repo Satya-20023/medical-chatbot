@@ -1,0 +1,70 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good evening"],
+      "response": "Hello. Describe your main symptom and I will suggest a specialist.",
+      "specialist": null
+    },
+    {
+      "tag": "chest_pain",
+      "patterns": [
+        "chest pain",
+        "tightness in my chest",
+        "heart racing",
+        "pain when I breathe deeply",
+        "pressure in chest"
+      ],
+      "response": "Chest discomfort should be evaluated promptly. A cardiologist is the usual next step; seek emergency care if pain is severe.",
+      "specialist": "Cardiologist"
+    },
+    {
+      "tag": "skin",
+      "patterns": ["itchy rash", "acne flare", "mole changing color", "dry patches on skin", "hives"],
+      "response": "Skin changes are best reviewed by a dermatologist, especially if a mole is changing.",
+      "specialist": "Dermatologist"
+    },
+    {
+      "tag": "joint",
+      "patterns": ["knee pain", "swollen joints", "back pain after lifting", "stiff in the morning", "shoulder injury"],
+      "response": "Musculoskeletal pain often goes to orthopedics or sports medicine for exam and imaging if needed.",
+      "specialist": "Orthopedist"
+    },
+    {
+      "tag": "breathing",
+      "patterns": ["short of breath", "wheezing", "chronic cough", "asthma flare", "can't catch my breath"],
+      "response": "Breathing issues should be checked by a pulmonologist. If you cannot breathe, call emergency services.",
+      "specialist": "Pulmonologist"
+    },
+    {
+      "tag": "stomach",
+      "patterns": ["stomach pain", "acid reflux", "nausea after meals", "bloating", "blood in stool"],
+      "response": "GI symptoms are typically handled by a gastroenterologist. Blood in stool needs timely care.",
+      "specialist": "Gastroenterologist"
+    },
+    {
+      "tag": "neuro",
+      "patterns": ["migraine", "numbness in arm", "dizziness and spinning", "seizure", "sudden headache"],
+      "response": "Neurologic symptoms belong with a neurologist. Sudden severe headache or seizure is an emergency.",
+      "specialist": "Neurologist"
+    },
+    {
+      "tag": "mental",
+      "patterns": ["anxious all the time", "cannot sleep", "feeling depressed", "panic attacks", "low mood for weeks"],
+      "response": "Mood and anxiety concerns are best supported by psychiatry or a licensed therapist.",
+      "specialist": "Psychiatrist"
+    },
+    {
+      "tag": "child",
+      "patterns": ["my child has a fever", "toddler ear pain", "baby not feeding", "kid rash after vaccine"],
+      "response": "Pediatric symptoms should go to a pediatrician. High fever in infants needs urgent care.",
+      "specialist": "Pediatrician"
+    },
+    {
+      "tag": "general",
+      "patterns": ["not sure what this is", "I feel unwell", "fatigue for months", "need a checkup"],
+      "response": "Start with a primary care physician. They can triage labs and referrals.",
+      "specialist": "Primary Care Physician"
+    }
+  ]
+}
