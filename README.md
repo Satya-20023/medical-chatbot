@@ -1,8 +1,6 @@
-# Medical Chatbot for Diagnosis and Doctor Recommendation
+# Triage — Medical Chatbot
 
-Intent classifier plus specialist referral. Training uses scikit-learn (TF-IDF + logistic regression) so it runs on current Python; the architecture matches the résumé pipeline: intent classification, symptom mapping, and context-aware dialogue.
-
-## Run
+Guided symptom routing to a specialist, with urgency and follow-up questions. Demo only — not medical advice.
 
 ```bash
 python3 -m venv .venv

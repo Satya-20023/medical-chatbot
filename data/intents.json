@@ -2,69 +2,123 @@
   "intents": [
     {
       "tag": "greeting",
-      "patterns": ["hi", "hello", "hey", "good morning", "good evening"],
-      "response": "Hello. Describe your main symptom and I will suggest a specialist.",
-      "specialist": null
+      "patterns": ["hi", "hello", "hey", "good morning", "good evening", "help", "start"],
+      "response": "Hello — I can help route a symptom to the right kind of clinician. What is bothering you most today?",
+      "specialist": null,
+      "urgency": "low",
+      "followups": ["How long has this been going on?", "Is it getting worse?"]
+    },
+    {
+      "tag": "emergency",
+      "patterns": ["crushing chest pain", "cannot breathe", "stroke symptoms", "face drooping", "suicidal", "overdose", "unconscious", "severe bleeding", "coughing blood"],
+      "response": "This may be an emergency. If you or someone else is in immediate danger, call emergency services now. I am not a substitute for 911.",
+      "specialist": "Emergency department",
+      "urgency": "emergency",
+      "followups": []
     },
     {
       "tag": "chest_pain",
-      "patterns": [
-        "chest pain",
-        "tightness in my chest",
-        "heart racing",
-        "pain when I breathe deeply",
-        "pressure in chest"
-      ],
-      "response": "Chest discomfort should be evaluated promptly. A cardiologist is the usual next step; seek emergency care if pain is severe.",
-      "specialist": "Cardiologist"
+      "patterns": ["chest pain", "tightness in my chest", "heart racing", "pain when I breathe deeply", "pressure in chest", "palpitations", "heart flutter"],
+      "response": "Chest discomfort should be evaluated promptly. A cardiologist is the usual next step unless this is sudden and severe — then go to emergency care.",
+      "specialist": "Cardiologist",
+      "urgency": "high",
+      "followups": ["Does it spread to the arm, neck, or jaw?", "Are you short of breath or sweaty?"]
     },
     {
       "tag": "skin",
-      "patterns": ["itchy rash", "acne flare", "mole changing color", "dry patches on skin", "hives"],
-      "response": "Skin changes are best reviewed by a dermatologist, especially if a mole is changing.",
-      "specialist": "Dermatologist"
+      "patterns": ["itchy rash", "acne flare", "mole changing color", "dry patches on skin", "hives", "eczema", "psoriasis", "skin infection"],
+      "response": "Skin changes are best reviewed by a dermatologist, especially if a mole is changing shape or color.",
+      "specialist": "Dermatologist",
+      "urgency": "medium",
+      "followups": ["Is it spreading?", "Any fever or pus?"]
     },
     {
       "tag": "joint",
-      "patterns": ["knee pain", "swollen joints", "back pain after lifting", "stiff in the morning", "shoulder injury"],
-      "response": "Musculoskeletal pain often goes to orthopedics or sports medicine for exam and imaging if needed.",
-      "specialist": "Orthopedist"
+      "patterns": ["knee pain", "swollen joints", "back pain after lifting", "stiff in the morning", "shoulder injury", "sprained ankle", "hip pain"],
+      "response": "Musculoskeletal pain often goes to orthopedics. Rest, ice, and avoiding the aggravating movement help until you are seen.",
+      "specialist": "Orthopedist",
+      "urgency": "medium",
+      "followups": ["Can you bear weight?", "Was there a pop or injury?"]
     },
     {
       "tag": "breathing",
-      "patterns": ["short of breath", "wheezing", "chronic cough", "asthma flare", "can't catch my breath"],
-      "response": "Breathing issues should be checked by a pulmonologist. If you cannot breathe, call emergency services.",
-      "specialist": "Pulmonologist"
+      "patterns": ["short of breath", "wheezing", "chronic cough", "asthma flare", "can't catch my breath", "bronchitis", "cough at night"],
+      "response": "Breathing issues belong with a pulmonologist or urgent care. If you cannot speak full sentences, seek emergency care.",
+      "specialist": "Pulmonologist",
+      "urgency": "high",
+      "followups": ["Do you have a known asthma or COPD diagnosis?", "Any fever or colored sputum?"]
     },
     {
       "tag": "stomach",
-      "patterns": ["stomach pain", "acid reflux", "nausea after meals", "bloating", "blood in stool"],
-      "response": "GI symptoms are typically handled by a gastroenterologist. Blood in stool needs timely care.",
-      "specialist": "Gastroenterologist"
+      "patterns": ["stomach pain", "acid reflux", "nausea after meals", "bloating", "blood in stool", "diarrhea", "constipation", "heartburn"],
+      "response": "GI symptoms are typically handled by a gastroenterologist. Blood in stool or black stools need timely care.",
+      "specialist": "Gastroenterologist",
+      "urgency": "medium",
+      "followups": ["Any vomiting or black stools?", "Does food make it better or worse?"]
     },
     {
       "tag": "neuro",
-      "patterns": ["migraine", "numbness in arm", "dizziness and spinning", "seizure", "sudden headache"],
-      "response": "Neurologic symptoms belong with a neurologist. Sudden severe headache or seizure is an emergency.",
-      "specialist": "Neurologist"
+      "patterns": ["migraine", "numbness in arm", "dizziness and spinning", "seizure", "sudden headache", "vertigo", "tingling", "memory slips"],
+      "response": "Neurologic symptoms belong with a neurologist. Sudden severe headache, one-sided weakness, or seizure is an emergency.",
+      "specialist": "Neurologist",
+      "urgency": "high",
+      "followups": ["Did this start suddenly?", "Any vision changes or weakness on one side?"]
     },
     {
       "tag": "mental",
-      "patterns": ["anxious all the time", "cannot sleep", "feeling depressed", "panic attacks", "low mood for weeks"],
-      "response": "Mood and anxiety concerns are best supported by psychiatry or a licensed therapist.",
-      "specialist": "Psychiatrist"
+      "patterns": ["anxious all the time", "cannot sleep", "feeling depressed", "panic attacks", "low mood for weeks", "burnout", "insomnia"],
+      "response": "Mood and anxiety concerns are best supported by psychiatry or a licensed therapist. If you have thoughts of self-harm, contact local emergency services or a crisis line.",
+      "specialist": "Psychiatrist",
+      "urgency": "medium",
+      "followups": ["How is your sleep?", "Have you had a similar episode before?"]
     },
     {
       "tag": "child",
-      "patterns": ["my child has a fever", "toddler ear pain", "baby not feeding", "kid rash after vaccine"],
-      "response": "Pediatric symptoms should go to a pediatrician. High fever in infants needs urgent care.",
-      "specialist": "Pediatrician"
+      "patterns": ["my child has a fever", "toddler ear pain", "baby not feeding", "kid rash after vaccine", "child cough", "pediatric fever"],
+      "response": "Pediatric symptoms should go to a pediatrician. High fever in infants needs urgent care the same day.",
+      "specialist": "Pediatrician",
+      "urgency": "high",
+      "followups": ["How old is the child?", "What is the highest temperature?"]
+    },
+    {
+      "tag": "ent",
+      "patterns": ["sore throat", "earache", "sinus pressure", "lost my voice", "tonsil pain", "seasonal allergies", "runny nose for weeks"],
+      "response": "Ear, nose, and throat complaints often start with ENT or primary care. Strep-like sore throat with fever is worth a same-week visit.",
+      "specialist": "ENT",
+      "urgency": "medium",
+      "followups": ["Any fever?", "How many days has this lasted?"]
+    },
+    {
+      "tag": "eye",
+      "patterns": ["red eye", "blurry vision", "eye pain", "floaters", "light sensitivity", "something in my eye"],
+      "response": "Eye pain, sudden vision loss, or a curtain over vision needs urgent ophthalmology or the ER. Mild irritation can wait for an eye clinic.",
+      "specialist": "Ophthalmologist",
+      "urgency": "high",
+      "followups": ["Is vision reduced in one eye?", "Any injury or chemical exposure?"]
+    },
+    {
+      "tag": "urinary",
+      "patterns": ["burning when I pee", "uti", "blood in urine", "kidney pain", "frequent urination", "flank pain"],
+      "response": "Urinary symptoms are often treated by primary care or urology. Fever with flank pain can be a kidney infection — get seen soon.",
+      "specialist": "Urologist",
+      "urgency": "medium",
+      "followups": ["Any fever or back pain?", "Are you pregnant?"]
+    },
+    {
+      "tag": "endocrine",
+      "patterns": ["always thirsty", "blood sugar high", "thyroid", "weight gain without changing diet", "hair falling out", "fatigue and cold"],
+      "response": "Energy, thirst, and thyroid-type symptoms are a good fit for endocrinology after basic labs from primary care.",
+      "specialist": "Endocrinologist",
+      "urgency": "medium",
+      "followups": ["Have you had recent bloodwork?", "Any family history of diabetes?"]
     },
     {
       "tag": "general",
-      "patterns": ["not sure what this is", "I feel unwell", "fatigue for months", "need a checkup"],
-      "response": "Start with a primary care physician. They can triage labs and referrals.",
-      "specialist": "Primary Care Physician"
+      "patterns": ["not sure what this is", "I feel unwell", "fatigue for months", "need a checkup", "whole body ache", "low energy"],
+      "response": "Start with a primary care physician. They can triage labs and referrals so you are not bouncing between specialists.",
+      "specialist": "Primary Care Physician",
+      "urgency": "low",
+      "followups": ["How long have you felt this way?", "Any other symptoms besides fatigue?"]
     }
   ]
 }
